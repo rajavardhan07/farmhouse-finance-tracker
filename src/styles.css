@@ -1,1 +1,128 @@
 /* You can add global styles to this file, and also import other style files */
+/* CSS Reset + Base Theme */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+body {
+  background: #f5f7fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* App container spacing */
+
+app-root {
+  display: block;
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+/* Utility Classes */
+.mt-20 {
+  margin-top: 20px;
+}
+.mb-20 {
+  margin-bottom: 20px;
+}
+.p-20 {
+  padding: 20px;
+}
+.text-center {
+  text-align: center;
+}
+.button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.button:hover {
+  background-color: #2563eb;
+}
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  border: 1px solid #e5e7eb;
+  padding: 10px;
+  text-align: left;
+}
+.table th {
+  background-color: #f9fafb;
+}
+.table tr:nth-child(even) {
+  background-color: #f3f4f6;
+}
+.table tr:hover {
+  background-color: #e5e7eb;
+}
+.select {
+  padding: 6px;
+}
+.input {
+  padding: 6px;
+}
+.button-small {
+  padding: 4px 8px;
+  font-size: 14px;
+}
+.header {
+  background: #1e293b;
+  color: white;
+  padding: 12px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+.form {
+  display: flex;
+  gap: 8px;
+}
+.form input,
+.form select {
+  padding: 6px;
+}
+.form button {
+  padding: 6px 12px;
+}

@@ -1,0 +1,43 @@
+<div class="transaction-list-container">
+  <h2>📋 Recent Transactions</h2>
+
+  <div *ngIf="transactions.length === 0" class="empty-state">
+    <p>No transactions yet. Add your first transaction above!</p>
+  </div>
+
+  <div *ngIf="transactions.length > 0" class="table-wrapper">
+    <table class="transaction-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Note</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let txn of transactions" [ngClass]="txn.type">
+          <td>{{ txn.date | date: "dd MMM yyyy" }}</td>
+          <td>
+            <span class="badge" [ngClass]="txn.type">{{
+              txn.type | uppercase
+            }}</span>
+          </td>
+          <td>{{ txn.category }}</td>
+          <td class="amount">₹{{ txn.amount | number: "1.2-2" }}</td>
+          <td class="note">{{ txn.note || "-" }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="edit(txn)" title="Edit">
+              ✏️
+            </button>
+            <button class="btn-delete" (click)="delete(txn.id)" title="Delete">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

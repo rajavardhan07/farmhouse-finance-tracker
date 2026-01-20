@@ -1,0 +1,8 @@
+<div class="property-switcher">
+  <label>Select Property:</label>
+  <select #sel (change)="change(sel.value)">
+    <option *ngFor="let p of properties$ | async" [value]="p.id">
+      {{ p.name }}
+    </option>
+  </select>
+</div>

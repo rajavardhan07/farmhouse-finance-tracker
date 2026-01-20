@@ -1,0 +1,62 @@
+{
+  "properties": [
+    { "id": 1, "name": "Earthy Escape" },
+    { "id": 2, "name": "Millennium Farm House" }
+  ],
+  "transactions": [
+    {
+      "id": 1,
+      "propertyId": 1,
+      "type": "income",
+      "category": "Booking",
+      "amount": 5000,
+      "date": "2025-01-15",
+      "note": "Weekend booking"
+    },
+    {
+      "id": 2,
+      "propertyId": 1,
+      "type": "expense",
+      "category": "Maintenance",
+      "amount": 800,
+      "date": "2025-01-10",
+      "note": "Pool repair"
+    },
+    {
+      "id": 3,
+      "propertyId": 1,
+      "type": "income",
+      "category": "Event",
+      "amount": 3500,
+      "date": "2025-01-08",
+      "note": "Corporate event"
+    },
+    {
+      "id": 4,
+      "propertyId": 1,
+      "type": "expense",
+      "category": "Utilities",
+      "amount": 1200,
+      "date": "2025-01-05",
+      "note": "Electric and water bills"
+    },
+    {
+      "id": 5,
+      "propertyId": 2,
+      "type": "income",
+      "category": "Booking",
+      "amount": 6000,
+      "date": "2025-01-18",
+      "note": "Extended stay"
+    },
+    {
+      "id": 6,
+      "propertyId": 2,
+      "type": "expense",
+      "category": "Staff",
+      "amount": 2000,
+      "date": "2025-01-16",
+      "note": "Monthly salary"
+    }
+  ]
+}
