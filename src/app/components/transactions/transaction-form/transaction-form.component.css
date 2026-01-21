@@ -1,9 +1,14 @@
+.transaction-form-wrapper {
+  min-height: calc(100vh - 200px);
+  padding: 20px;
+}
+
 .transaction-form {
   background: white;
   padding: 25px;
   border-radius: 8px;
   max-width: 600px;
-  margin: 20px auto;
+  margin: 0 auto;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   border: 1px solid #e5e7eb;
 }
@@ -14,6 +19,29 @@
   color: #333;
   font-size: 20px;
   font-weight: 600;
+}
+
+.message {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.message.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.message.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
 }
 
 .form-group {
@@ -90,6 +118,7 @@ button[type="submit"]:hover:not(:disabled) {
 button[type="submit"]:disabled {
   background: #ccc;
   cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .btn-cancel {
@@ -113,7 +142,6 @@ button[type="submit"]:disabled {
 
 @media (max-width: 600px) {
   .transaction-form {
-    margin: 20px 10px;
     padding: 15px;
   }
 

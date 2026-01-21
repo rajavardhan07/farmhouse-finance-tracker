@@ -1,8 +1,14 @@
 <div class="transaction-list-container">
-  <h2>📋 Recent Transactions</h2>
+  <div class="list-header">
+    <h2>📋 Recent Transactions</h2>
+    <a routerLink="/add-transaction" class="btn-add">➕ Add Transaction</a>
+  </div>
 
   <div *ngIf="transactions.length === 0" class="empty-state">
-    <p>No transactions yet. Add your first transaction above!</p>
+    <p>No transactions yet.</p>
+    <a routerLink="/add-transaction" class="btn-add"
+      >Add your first transaction</a
+    >
   </div>
 
   <div *ngIf="transactions.length > 0" class="table-wrapper">
@@ -29,9 +35,6 @@
           <td class="amount">₹{{ txn.amount | number: "1.2-2" }}</td>
           <td class="note">{{ txn.note || "-" }}</td>
           <td class="actions">
-            <button class="btn-edit" (click)="edit(txn)" title="Edit">
-              ✏️
-            </button>
             <button class="btn-delete" (click)="delete(txn.id)" title="Delete">
               🗑️
             </button>

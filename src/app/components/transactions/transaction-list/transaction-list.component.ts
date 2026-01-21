@@ -1,22 +1,19 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { TransactionService } from '../../../services/api/transaction.service';
 import { PropertyStateService } from '../../../services/state/property-state.service';
-import { TransactionFormComponent } from '../transaction-form/transaction-form.component';
 import { Transaction } from '../../../models/transaction.model';
 
 @Component({
   selector: 'app-transaction-list',
   standalone: true,
-  imports: [CommonModule, TransactionFormComponent],
+  imports: [CommonModule, RouterModule],
   templateUrl: './transaction-list.component.html',
   styleUrl: './transaction-list.component.css',
 })
 export class TransactionListComponent implements OnInit {
   transactions: Transaction[] = [];
-  @ViewChild(TransactionFormComponent) formComponent:
-    | TransactionFormComponent
-    | undefined;
 
   constructor(
     private txnService: TransactionService,
@@ -43,13 +40,6 @@ export class TransactionListComponent implements OnInit {
       this.txnService.delete(id).subscribe(() => {
         this.loadTransactions();
       });
-    }
-  }
-
-  edit(txn: Transaction) {
-    if (this.formComponent) {
-      this.formComponent.editTransaction(txn);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 

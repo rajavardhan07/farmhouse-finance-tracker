@@ -1,3 +1,17 @@
 <header>
-  <h2>FarmHouse Finance Tracker</h2>
+  <div class="header-container">
+    <h2>🏠 FarmHouse Finance Tracker</h2>
+    <nav class="nav-links">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        📊 Dashboard
+      </a>
+      <a routerLink="/add-transaction" routerLinkActive="active">
+        ➕ Add Transaction
+      </a>
+    </nav>
+  </div>
 </header>

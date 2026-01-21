@@ -5,6 +5,7 @@ import {
   Validators,
   FormGroup,
 } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TransactionService } from '../../../services/api/transaction.service';
 import { PropertyStateService } from '../../../services/state/property-state.service';
 import { Transaction } from '../../../models/transaction.model';
@@ -21,11 +22,15 @@ export class TransactionFormComponent implements OnInit {
   propertyId = 1;
   editingId: number | null = null;
   form: FormGroup;
+  isLoading = false;
+  successMessage = '';
+  errorMessage = '';
 
   constructor(
     private fb: FormBuilder,
     private txnService: TransactionService,
     private state: PropertyStateService,
+    private router: Router,
   ) {
     this.form = this.fb.group({
       type: ['income', Validators.required],
@@ -44,7 +49,14 @@ export class TransactionFormComponent implements OnInit {
   }
 
   save() {
-    if (this.form.invalid) return;
+    if (this.form.invalid) {
+      this.errorMessage = 'Please fill in all required fields correctly';
+      return;
+    }
+
+    this.isLoading = true;
+    this.successMessage = '';
+    this.errorMessage = '';
 
     const transaction: Transaction = {
       propertyId: this.propertyId,
@@ -52,14 +64,30 @@ export class TransactionFormComponent implements OnInit {
     } as Transaction;
 
     if (this.editingId) {
-      this.txnService.update(this.editingId, transaction).subscribe(() => {
-        this.resetForm();
-        window.location.reload();
+      this.txnService.update(this.editingId, transaction).subscribe({
+        next: () => {
+          this.successMessage = 'Transaction updated successfully!';
+          this.resetForm();
+          setTimeout(() => this.router.navigate(['/']), 1500);
+        },
+        error: (err) => {
+          this.isLoading = false;
+          this.errorMessage = 'Failed to update transaction. Please try again.';
+          console.error(err);
+        },
       });
     } else {
-      this.txnService.add(transaction).subscribe(() => {
-        this.resetForm();
-        window.location.reload();
+      this.txnService.add(transaction).subscribe({
+        next: () => {
+          this.successMessage = 'Transaction added successfully!';
+          this.resetForm();
+          setTimeout(() => this.router.navigate(['/']), 1500);
+        },
+        error: (err) => {
+          this.isLoading = false;
+          this.errorMessage = 'Failed to add transaction. Please try again.';
+          console.error(err);
+        },
       });
     }
   }
@@ -72,6 +100,7 @@ export class TransactionFormComponent implements OnInit {
   cancelEdit() {
     this.editingId = null;
     this.resetForm();
+    this.router.navigate(['/']);
   }
 
   private resetForm() {

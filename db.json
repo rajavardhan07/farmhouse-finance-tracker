@@ -40,6 +40,121 @@
       "date": "2025-01-05",
       "note": "Electric and water bills"
     },
+
+    {
+      "id": 7,
+      "propertyId": 1,
+      "type": "income",
+      "category": "Booking",
+      "amount": 4200,
+      "date": "2025-02-12",
+      "note": "Family stay"
+    },
+    {
+      "id": 8,
+      "propertyId": 1,
+      "type": "expense",
+      "category": "Staff",
+      "amount": 1800,
+      "date": "2025-02-05",
+      "note": "Caretaker salary"
+    },
+
+    {
+      "id": 9,
+      "propertyId": 1,
+      "type": "income",
+      "category": "Event",
+      "amount": 7000,
+      "date": "2025-03-21",
+      "note": "Wedding event"
+    },
+    {
+      "id": 10,
+      "propertyId": 1,
+      "type": "expense",
+      "category": "Decoration",
+      "amount": 2500,
+      "date": "2025-03-20",
+      "note": "Wedding decor"
+    },
+
+    {
+      "id": 11,
+      "propertyId": 1,
+      "type": "income",
+      "category": "Booking",
+      "amount": 4800,
+      "date": "2025-04-14",
+      "note": "Long weekend stay"
+    },
+    {
+      "id": 12,
+      "propertyId": 1,
+      "type": "expense",
+      "category": "Maintenance",
+      "amount": 900,
+      "date": "2025-04-10",
+      "note": "Garden upkeep"
+    },
+
+    {
+      "id": 13,
+      "propertyId": 1,
+      "type": "income",
+      "category": "Booking",
+      "amount": 5200,
+      "date": "2024-06-18",
+      "note": "Summer vacation"
+    },
+    {
+      "id": 14,
+      "propertyId": 1,
+      "type": "expense",
+      "category": "Utilities",
+      "amount": 1400,
+      "date": "2024-06-12",
+      "note": "High electricity usage"
+    },
+
+    {
+      "id": 15,
+      "propertyId": 1,
+      "type": "income",
+      "category": "Event",
+      "amount": 6000,
+      "date": "2024-09-05",
+      "note": "Birthday celebration"
+    },
+    {
+      "id": 16,
+      "propertyId": 1,
+      "type": "expense",
+      "category": "Staff",
+      "amount": 2000,
+      "date": "2024-09-01",
+      "note": "Seasonal staff"
+    },
+
+    {
+      "id": 17,
+      "propertyId": 1,
+      "type": "income",
+      "category": "Booking",
+      "amount": 5500,
+      "date": "2024-12-22",
+      "note": "Christmas booking"
+    },
+    {
+      "id": 18,
+      "propertyId": 1,
+      "type": "expense",
+      "category": "Maintenance",
+      "amount": 3000,
+      "date": "2024-12-15",
+      "note": "Roof repairs"
+    },
+
     {
       "id": 5,
       "propertyId": 2,
@@ -57,6 +172,120 @@
       "amount": 2000,
       "date": "2025-01-16",
       "note": "Monthly salary"
+    },
+
+    {
+      "id": 19,
+      "propertyId": 2,
+      "type": "income",
+      "category": "Event",
+      "amount": 8000,
+      "date": "2025-02-25",
+      "note": "Anniversary celebration"
+    },
+    {
+      "id": 20,
+      "propertyId": 2,
+      "type": "expense",
+      "category": "Utilities",
+      "amount": 1500,
+      "date": "2025-02-20",
+      "note": "Power & water bills"
+    },
+
+    {
+      "id": 21,
+      "propertyId": 2,
+      "type": "income",
+      "category": "Booking",
+      "amount": 6500,
+      "date": "2025-03-10",
+      "note": "Holiday booking"
+    },
+    {
+      "id": 22,
+      "propertyId": 2,
+      "type": "expense",
+      "category": "Maintenance",
+      "amount": 1200,
+      "date": "2025-03-08",
+      "note": "Plumbing work"
+    },
+
+    {
+      "id": 23,
+      "propertyId": 2,
+      "type": "income",
+      "category": "Event",
+      "amount": 9000,
+      "date": "2025-05-15",
+      "note": "Reception party"
+    },
+    {
+      "id": 24,
+      "propertyId": 2,
+      "type": "expense",
+      "category": "Decoration",
+      "amount": 3200,
+      "date": "2025-05-12",
+      "note": "Event decoration"
+    },
+
+    {
+      "id": 25,
+      "propertyId": 2,
+      "type": "income",
+      "category": "Booking",
+      "amount": 5800,
+      "date": "2024-07-19",
+      "note": "Monsoon stay"
+    },
+    {
+      "id": 26,
+      "propertyId": 2,
+      "type": "expense",
+      "category": "Staff",
+      "amount": 2100,
+      "date": "2024-07-15",
+      "note": "Temporary staff"
+    },
+
+    {
+      "id": 27,
+      "propertyId": 2,
+      "type": "income",
+      "category": "Event",
+      "amount": 10000,
+      "date": "2024-10-02",
+      "note": "Festival event"
+    },
+    {
+      "id": 28,
+      "propertyId": 2,
+      "type": "expense",
+      "category": "Utilities",
+      "amount": 1800,
+      "date": "2024-10-01",
+      "note": "Festival lighting"
+    },
+
+    {
+      "id": 29,
+      "propertyId": 2,
+      "type": "income",
+      "category": "Booking",
+      "amount": 7200,
+      "date": "2024-12-28",
+      "note": "New Year booking"
+    },
+    {
+      "id": 30,
+      "propertyId": 2,
+      "type": "expense",
+      "category": "Maintenance",
+      "amount": 4000,
+      "date": "2024-12-20",
+      "note": "Property repainting"
     }
   ]
 }

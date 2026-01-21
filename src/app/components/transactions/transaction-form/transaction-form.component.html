@@ -1,70 +1,77 @@
-<form [formGroup]="form" (ngSubmit)="save()" class="transaction-form">
-  <h2>{{ editingId ? "Edit Transaction" : "Add New Transaction" }}</h2>
+<div class="transaction-form-wrapper">
+  <form [formGroup]="form" (ngSubmit)="save()" class="transaction-form">
+    <h2>{{ editingId ? "Edit Transaction" : "Add New Transaction" }}</h2>
 
-  <div class="form-group">
-    <label>Type</label>
-    <select formControlName="type">
-      <option value="income">Income</option>
-      <option value="expense">Expense</option>
-    </select>
-  </div>
+    <div *ngIf="successMessage" class="message success">
+      ✅ {{ successMessage }}
+    </div>
 
-  <div class="form-group">
-    <label>Category</label>
-    <input
-      type="text"
-      placeholder="e.g., Booking, Maintenance"
-      formControlName="category"
-    />
-    <span
-      class="error"
-      *ngIf="form.get('category')?.invalid && form.get('category')?.touched"
-    >
-      Category is required (min 2 characters)
-    </span>
-  </div>
+    <div *ngIf="errorMessage" class="message error">❌ {{ errorMessage }}</div>
 
-  <div class="form-group">
-    <label>Amount</label>
-    <input
-      type="number"
-      placeholder="0.00"
-      formControlName="amount"
-      step="0.01"
-    />
-    <span
-      class="error"
-      *ngIf="form.get('amount')?.invalid && form.get('amount')?.touched"
-    >
-      Amount must be greater than 0
-    </span>
-  </div>
+    <div class="form-group">
+      <label>Type</label>
+      <select formControlName="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+    </div>
 
-  <div class="form-group">
-    <label>Date</label>
-    <input type="date" formControlName="date" />
-  </div>
+    <div class="form-group">
+      <label>Category</label>
+      <input
+        type="text"
+        placeholder="e.g., Booking, Maintenance"
+        formControlName="category"
+      />
+      <span
+        class="error"
+        *ngIf="form.get('category')?.invalid && form.get('category')?.touched"
+      >
+        Category is required (min 2 characters)
+      </span>
+    </div>
 
-  <div class="form-group">
-    <label>Note</label>
-    <textarea
-      placeholder="Optional note"
-      formControlName="note"
-      rows="3"
-    ></textarea>
-  </div>
+    <div class="form-group">
+      <label>Amount</label>
+      <input
+        type="number"
+        placeholder="0.00"
+        formControlName="amount"
+        step="0.01"
+      />
+      <span
+        class="error"
+        *ngIf="form.get('amount')?.invalid && form.get('amount')?.touched"
+      >
+        Amount must be greater than 0
+      </span>
+    </div>
 
-  <div class="form-actions">
-    <button type="submit" [disabled]="form.invalid">
-      {{ editingId ? "Update" : "Add" }} Transaction
-    </button>
-    <button
-      type="button"
-      (click)="cancelEdit()"
-      *ngIf="editingId"
-      class="btn-cancel"
-    >
-      Cancel
-    </button>
-  </div>
-</form>
+    <div class="form-group">
+      <label>Date</label>
+      <input type="date" formControlName="date" />
+    </div>
+
+    <div class="form-group">
+      <label>Note</label>
+      <textarea
+        placeholder="Optional note"
+        formControlName="note"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="form.invalid || isLoading">
+        {{
+          isLoading
+            ? "Saving..."
+            : (editingId ? "Update" : "Add") + " Transaction"
+        }}
+      </button>
+      <button type="button" (click)="cancelEdit()" class="btn-cancel">
+        ← Back to Dashboard
+      </button>
+    </div>
+  </form>
+</div>

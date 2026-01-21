@@ -4,12 +4,39 @@
   margin: 20px auto;
 }
 
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
 .transaction-list-container h2 {
-  margin-top: 0;
+  margin: 0;
   color: #333;
   font-size: 22px;
-  margin-bottom: 20px;
   font-weight: 600;
+}
+
+.btn-add {
+  padding: 10px 16px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s;
+}
+
+.btn-add:hover {
+  background: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
 }
 
 .empty-state {
@@ -19,6 +46,14 @@
   border-radius: 8px;
   color: #666;
   border: 1px dashed #ddd;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+
+.empty-state p {
+  margin: 0;
 }
 
 .table-wrapper {
